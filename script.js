@@ -60,67 +60,6 @@ faqItems.forEach((item) => {
   });
 });
 
-
-
-const bannerSlides = document.querySelectorAll(".home-banner-slide");
-const bannerDots = document.querySelectorAll(".home-banner-dots button");
-const bannerPrev = document.querySelector(".home-banner-arrow.prev");
-const bannerNext = document.querySelector(".home-banner-arrow.next");
-let bannerIndex = 0;
-let bannerTimer;
-
-function showBanner(index) {
-  if (!bannerSlides.length) return;
-
-  bannerIndex = (index + bannerSlides.length) % bannerSlides.length;
-
-  bannerSlides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === bannerIndex);
-  });
-
-  bannerDots.forEach((dot, i) => {
-    dot.classList.toggle("active", i === bannerIndex);
-  });
-}
-
-function startBannerAutoplay() {
-  clearInterval(bannerTimer);
-  bannerTimer = setInterval(() => {
-    showBanner(bannerIndex + 1);
-  }, 6500);
-}
-
-if (bannerSlides.length) {
-  bannerPrev?.addEventListener("click", () => {
-    showBanner(bannerIndex - 1);
-    startBannerAutoplay();
-  });
-
-  bannerNext?.addEventListener("click", () => {
-    showBanner(bannerIndex + 1);
-    startBannerAutoplay();
-  });
-
-  bannerDots.forEach((dot, i) => {
-    dot.addEventListener("click", () => {
-      showBanner(i);
-      startBannerAutoplay();
-    });
-  });
-
-  showBanner(0);
-  startBannerAutoplay();
-}
-
-
-
-const homeBannerCarousel = document.querySelector(".home-banner-carousel");
-if (homeBannerCarousel) {
-  const currentSlides = homeBannerCarousel.querySelectorAll(".home-banner-slide");
-  homeBannerCarousel.classList.toggle("is-empty", currentSlides.length === 0);
-}
-
-
 /* HOME BANNER CAROUSEL */
 
 const homeBannerCarousel = document.querySelector(".home-banner-carousel");
@@ -128,11 +67,13 @@ const bannerSlides = document.querySelectorAll(".home-banner-slide");
 const bannerDots = document.querySelectorAll(".home-banner-dots button");
 const bannerPrev = document.querySelector(".home-banner-arrow.prev");
 const bannerNext = document.querySelector(".home-banner-arrow.next");
+
 let bannerIndex = 0;
 let bannerTimer;
 
 function showBanner(index) {
   if (!bannerSlides.length) return;
+
   bannerIndex = (index + bannerSlides.length) % bannerSlides.length;
 
   bannerSlides.forEach((slide, i) => {
@@ -146,8 +87,11 @@ function showBanner(index) {
 
 function startBannerAutoplay() {
   clearInterval(bannerTimer);
+
   if (bannerSlides.length > 1) {
-    bannerTimer = setInterval(() => showBanner(bannerIndex + 1), 6500);
+    bannerTimer = setInterval(() => {
+      showBanner(bannerIndex + 1);
+    }, 6500);
   }
 }
 
