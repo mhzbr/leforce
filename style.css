@@ -1298,3 +1298,9 @@ img {
     bottom: 5%;
   }
 }
+
+
+/* Mantém a estrutura de banners pronta, mas sem espaço vazio quando não houver banners */
+.home-banner-carousel.is-empty {
+  display: none;
+}
