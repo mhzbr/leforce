@@ -111,3 +111,11 @@ if (bannerSlides.length) {
   showBanner(0);
   startBannerAutoplay();
 }
+
+
+/* Oculta o carrossel quando não houver banners cadastrados */
+const homeBannerCarousel = document.querySelector(".home-banner-carousel");
+if (homeBannerCarousel) {
+  const currentSlides = homeBannerCarousel.querySelectorAll(".home-banner-slide");
+  homeBannerCarousel.classList.toggle("is-empty", currentSlides.length === 0);
+}
