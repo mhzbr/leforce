@@ -60,7 +60,7 @@ faqItems.forEach((item) => {
   });
 });
 
-/* HOME BANNER CAROUSEL */
+
 
 const bannerSlides = document.querySelectorAll(".home-banner-slide");
 const bannerDots = document.querySelectorAll(".home-banner-dots button");
@@ -113,7 +113,7 @@ if (bannerSlides.length) {
 }
 
 
-/* Oculta o carrossel quando não houver banners cadastrados */
+
 const homeBannerCarousel = document.querySelector(".home-banner-carousel");
 if (homeBannerCarousel) {
   const currentSlides = homeBannerCarousel.querySelectorAll(".home-banner-slide");
