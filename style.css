@@ -1094,8 +1094,7 @@ img {
   padding-left: 24px;
 }
 
-/* =========================
-   HOME BANNER CAROUSEL
+
 ========================= */
 
 .home-banner-carousel {
@@ -1300,7 +1299,3 @@ img {
 }
 
 
-/* Mantém a estrutura de banners pronta, mas sem espaço vazio quando não houver banners */
-.home-banner-carousel.is-empty {
-  display: none;
-}
